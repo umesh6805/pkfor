@@ -1,26 +1,37 @@
-name: Needs Demo
+name: Python Workflow Demo
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
 
 jobs:
-  run_python:
+  setup:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Run Python
-        run: python app.py
-        continue-on-error: true
+      - name: Install Dependencies
+        run: |
+          python --version
 
-  next_job:
-    needs: run_python
+  run_app:
+    needs: setup
     runs-on: ubuntu-latest
 
     steps:
-      - run: echo "This job runs after run_python finishes."
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python Program
+        run: python app.py
