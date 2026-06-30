@@ -1,14 +1,16 @@
-name: Python Workflow Demo
+name: Continue On Error Demo
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-  setup:
+  python-job:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -16,22 +18,9 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Dependencies
-        run: |
-          python --version
-
-  run_app:
-    needs: setup
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run Python Program
+      - name: Run app.py
         run: python app.py
+        continue-on-error: true
+
+      - name: Print Success from Workflow
+        run: echo "Workflow continued successfully."
